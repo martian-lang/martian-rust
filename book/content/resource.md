@@ -28,7 +28,7 @@ stage MY_STAGE(
 Since we will be auto-generating the mro, we should not be editing the mro directly. Instead we should modify the proc-macro attribute `#[make_mro]` to include the resources. i.e:
 
 ```rust
-#[make_mro(mem_gb = 4, threads = 4)]
+#[make_mro(stage_name = MY_STAGE, mem_gb = 4, threads = 4)]
 impl MartianStage for MyStage {
 ......
 }
