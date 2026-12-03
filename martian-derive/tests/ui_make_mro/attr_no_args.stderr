@@ -1,0 +1,7 @@
+error: #[make_mro] requires an explicit stage name. Add `stage_name = MY_STAGE` to the attribute, for example `#[make_mro(stage_name = MY_STAGE)]`, using the name of the stage in the mro.
+ --> tests/ui_make_mro/attr_no_args.rs:7:1
+  |
+7 | #[make_mro]
+  | ^^^^^^^^^^^
+  |
+  = note: this error originates in the attribute macro `make_mro` (in Nightly builds, run with -Z macro-backtrace for more info)

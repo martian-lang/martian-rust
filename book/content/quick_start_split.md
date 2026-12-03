@@ -67,6 +67,7 @@ pub struct SumSquaresChunkOutputs {
 * Define the split, main and join functions in `src/sum_squares.rs`
 
 ```rust
+#[make_mro(stage_name = SUM_SQUARES)]
 impl MartianStage for SumSquares {
     type StageInputs = SumSquaresStageInputs;
     type StageOutputs = SumSquaresStageOutputs;

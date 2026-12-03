@@ -31,8 +31,9 @@ const INVALID_MRO_TYPE_ERROR: &str = r#""The usage of mro_type should be of form
 /// For example, use `#[make_mro(mem_gb = 4, threads = 2]` for setting `mem_gb` and `threads` that would
 /// appear in the `using()` section of the mro definition.
 ///
-/// You can also set the stage name here. By default, the stage name in the mro is the SHOUTY_SNAKE_CASE version
-/// of the stage struct name. You can override that using: `#[make_mro(mem_gb = 2, stage_name = MY_CUSTOM_NAME)]`
+/// The stage name in the mro must be specified explicitly using `stage_name`, in SHOUTY_SNAKE_CASE
+/// and without quotes, for example: `#[make_mro(stage_name = MY_STAGE_NAME, mem_gb = 2)]`.
+/// It is not derived from the name of the stage struct.
 ///
 /// For examples on how to use it and customize, take a look at `tests/test_full_mro.rs`
 #[proc_macro_attribute]
@@ -151,7 +152,7 @@ pub fn make_mro(
     // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
     // Now we know which trait the attribute has been applied to. Find out the
     // name of the stage struct. We need to implement `MakeMro` trait for this
-    // struct. We can build the `stage_name()` function from the struct name.
+    // struct.
     // TODO: This might also be a good time to check that the implementation is
     // actually for a unit struct. But is it possible?
     let stage_struct = item_impl.self_ty;
@@ -167,11 +168,23 @@ pub fn make_mro(
                 .into();
         }
     };
-    // Stage name is the name of the stage in the mro. It can either be set using
-    // the name attribute or can be derived by converting the struct to shouting
-    // snake case
-    let stage_name =
-        utils::to_shouty_snake_case(&parsed_attr.stage_name.unwrap_or(stage_struct_name));
+    // Stage name is the name of the stage in the mro. It must be set explicitly
+    // using the `stage_name` attribute. It is not derived from the struct name,
+    // so that renaming the struct cannot silently rename the stage.
+    let Some(stage_name) = parsed_attr.stage_name else {
+        return syn::Error::new(
+            proc_macro2::Span::call_site(),
+            format!(
+                "#[make_mro] requires an explicit stage name. \
+                Add `stage_name = {}` to the attribute, for example \
+                `#[make_mro(stage_name = {})]`, using the name of the stage in the mro.",
+                utils::to_shouty_snake_case(&stage_struct_name),
+                utils::to_shouty_snake_case(&stage_struct_name),
+            ),
+        )
+        .to_compile_error()
+        .into();
+    };
     let stage_name_fn = quote![
         fn stage_name() -> &'static str {
             #stage_name
