@@ -22,13 +22,13 @@ jobs:
         run: cargo fmt -- --check
       - uses: Swatinem/rust-cache@v2.9.3
       - name: Build
-        run: cargo build --verbose --all
+        run: cargo build --locked --verbose --all
       - uses: EmbarkStudios/cargo-deny-action@v2.1.5
       - name: Run tests
-        run: cargo test --verbose --all
+        run: cargo test --locked --verbose --all
       - name: Martian Integration tests
         run: |
-          cargo build --examples
+          cargo build --locked --examples
           cd martian-lab/tests/main_test
           ../martian_test.py main_test.json
           cd ../split_test
