@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"struct":["Day","Hour","Microsecond","Millisecond","Minute","Nanosecond","Second","Week"]};
+window.SIDEBAR_ITEMS = {"enum":["Unit"],"struct":["Day","Hour","Microsecond","Millisecond","Minute","Nanosecond","Second","Week"]};
