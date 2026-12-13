@@ -19,7 +19,7 @@ jobs:
 
       - name: Cargo doc
         run: |
-          cargo doc --verbose --all
+          cargo doc --locked --verbose --all
           mv target/doc book/
 
       - name: Deploy to gh-pages branch
