@@ -17,13 +17,13 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.88.0
         with:
           components: rustfmt
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Check Rust formatting
         run: cargo fmt -- --check
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@v2.9.3
       - name: Build
         run: cargo build --verbose --all
-      - uses: EmbarkStudios/cargo-deny-action@v2
+      - uses: EmbarkStudios/cargo-deny-action@v2.1.5
       - name: Run tests
         run: cargo test --verbose --all
       - name: Martian Integration tests
