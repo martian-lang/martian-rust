@@ -30,7 +30,7 @@ fn test_main_only() {
     }
     pub struct SumSquares;
 
-    #[make_mro(mem_gb = 4, threads = 2)]
+    #[make_mro(stage_name = SUM_SQUARES, mem_gb = 4, threads = 2)]
     impl MartianMain for SumSquares {
         type StageInputs = SumSquaresStageInputs;
         type StageOutputs = SumSquaresStageOutputs;
@@ -87,7 +87,7 @@ fn test_main_only_generic_associated_type() {
 
     pub struct SumSquares;
 
-    #[make_mro(mem_gb = 4, threads = 2)]
+    #[make_mro(stage_name = SUM_SQUARES, mem_gb = 4, threads = 2)]
     impl MartianMain for SumSquares {
         type StageInputs = SI<Vec<f64>>;
         type StageOutputs = SO;
@@ -118,7 +118,7 @@ fn test_main_only_generic_stage_struct() {
 
     pub struct SumSquares<T>(PhantomData<T>);
 
-    #[make_mro(mem_gb = 4, threads = 2)]
+    #[make_mro(stage_name = SUM_SQUARES, mem_gb = 4, threads = 2)]
     impl<T> MartianMain for SumSquares<T>
     where
         T: AsMartianBlanketType + Serialize + DeserializeOwned,
@@ -157,7 +157,7 @@ fn test_empty_split() {
 
     pub struct ChunkReads;
 
-    #[make_mro(mem_gb = 1, volatile = strict)]
+    #[make_mro(stage_name = CHUNK_READS, mem_gb = 1, volatile = strict)]
     impl MartianStage for ChunkReads {
         type StageInputs = SI;
         type StageOutputs = SO;
@@ -259,7 +259,7 @@ fn test_with_filetype() {
     }
     pub struct SumSquares;
 
-    #[make_mro(mem_gb = 4, threads = 2)]
+    #[make_mro(stage_name = SUM_SQUARES, mem_gb = 4, threads = 2)]
     impl MartianMain for SumSquares {
         type StageInputs = SumSquaresStageInputs;
         type StageOutputs = SumSquaresStageOutputs;
@@ -306,7 +306,7 @@ fn test_with_custom_type() {
 
     pub struct DetectChemistry;
 
-    #[make_mro(mem_gb = 8, volatile = strict)]
+    #[make_mro(stage_name = DETECT_CHEMISTRY, mem_gb = 8, volatile = strict)]
     impl MartianMain for DetectChemistry {
         type StageInputs = SI;
         type StageOutputs = SO;
@@ -350,7 +350,7 @@ fn test_retain() {
 
     pub struct SortByPos;
 
-    #[make_mro(volatile = strict)]
+    #[make_mro(stage_name = SORT_BY_POS, volatile = strict)]
     impl MartianStage for SortByPos {
         type StageInputs = SI;
         type StageOutputs = SO;
@@ -399,7 +399,7 @@ fn test_main_only_full_name() {
     }
     pub struct SumSquares;
 
-    #[make_mro(mem_gb = 4, threads = 2)]
+    #[make_mro(stage_name = SUM_SQUARES, mem_gb = 4, threads = 2)]
     impl martian::MartianMain for SumSquares {
         type StageInputs = SumSquaresStageInputs;
         type StageOutputs = SumSquaresStageOutputs;
@@ -473,7 +473,7 @@ fn test_with_struct() {
 
     pub struct SetupChunks;
 
-    #[make_mro]
+    #[make_mro(stage_name = SETUP_CHUNKS)]
     impl MartianMain for SetupChunks {
         type StageInputs = SI;
         type StageOutputs = SO;
@@ -533,7 +533,7 @@ fn test_typed_map() {
 
     pub struct StageName;
 
-    #[make_mro]
+    #[make_mro(stage_name = STAGE_NAME)]
     impl MartianMain for StageName {
         type StageInputs = SI;
         type StageOutputs = SO;

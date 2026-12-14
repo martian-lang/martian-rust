@@ -1,4 +1,4 @@
-use heck::{ToSnakeCase, ToUpperCamelCase};
+use heck::{ToShoutySnakeCase, ToSnakeCase, ToUpperCamelCase};
 use std::fs::{File, OpenOptions};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
@@ -55,10 +55,10 @@ pub struct {stage};
 
 // - You can optionally specify `mem_gb`, `threads`, `vmem_gb` and `volatile` here.
 //   For example: #[make_mro(mem_gb = 4, threads = 2]
-// - By default, the stage name in the mro is the SHOUTY_SNAKE_CASE version
-//   of {stage}. You can optionally override that here.
-//   For example: #[make_mro(mem_gb = 2, stage_name = MY_CUSTOM_NAME)]
-#[make_mro]
+// - The stage name in the mro must be set explicitly with `stage_name`, in
+//   SHOUTY_SNAKE_CASE and without quotes.
+//   For example: #[make_mro(stage_name = MY_CUSTOM_NAME, mem_gb = 2)]
+#[make_mro(stage_name = {stage_shouty})]
 impl MartianStage for {stage} {open}
     type StageInputs = {stage}StageInputs;
     type StageOutputs = {stage}StageOutputs; // Use `MartianVoid` if empty
@@ -137,10 +137,10 @@ pub struct {stage};
 
 // - You can optionally specify `mem_gb`, `threads`, `vmem_gb` and `volatile` here.
 //   For example: #[make_mro(mem_gb = 4, threads = 2]
-// - By default, the stage name in the mro is the SHOUTY_SNAKE_CASE version
-//   of {stage}. You can optionally override that here.
-//   For example: #[make_mro(mem_gb = 2, stage_name = MY_CUSTOM_NAME)]
-#[make_mro]
+// - The stage name in the mro must be set explicitly with `stage_name`, in
+//   SHOUTY_SNAKE_CASE and without quotes.
+//   For example: #[make_mro(stage_name = MY_CUSTOM_NAME, mem_gb = 2)]
+#[make_mro(stage_name = {stage_shouty})]
 impl MartianMain for {stage} {open}
     type StageInputs = {stage}StageInputs;
     type StageOutputs = {stage}StageOutputs; // Use `MartianVoid` if empty
@@ -175,6 +175,10 @@ pub fn new_stage(
 
     let vars = [
         ("stage".to_string(), stage_name.to_upper_camel_case()),
+        (
+            "stage_shouty".to_string(),
+            stage_name.to_upper_camel_case().to_shouty_snake_case(),
+        ),
         ("open".to_string(), "{".to_string()),
         ("close".to_string(), "}".to_string()),
     ]

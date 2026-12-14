@@ -41,7 +41,7 @@ pub struct SumSquares;
 // - By default, the stage name in the mro is the SHOUTY_SNAKE_CASE version
 //   of SumSquares. You can optionally override that here.
 //   For example: #[make_mro(mem_gb = 2, stage_name = MY_CUSTOM_NAME)]
-#[make_mro]
+#[make_mro(stage_name = SUM_SQUARES)]
 impl MartianMain for SumSquares {
     type StageInputs = SumSquaresStageInputs;
     type StageOutputs = SumSquaresStageOutputs; // Use `MartianVoid` if empty

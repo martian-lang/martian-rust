@@ -59,6 +59,7 @@ pub struct SumSquaresStageOutputs {
 * Implement the `main()` function
 
 ```rust
+#[make_mro(stage_name = SUM_SQUARES)]
 impl MartianMain for SumSquares {
     type StageInputs = SumSquaresStageInputs;
     type StageOutputs = SumSquaresStageOutputs; // Use `MartianVoid` if empty
